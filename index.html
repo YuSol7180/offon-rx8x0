@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OLO">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="OLO 디지털 웰빙 앱 프로토타입">
 <title>OLO 프로토타입</title>
@@ -88,6 +92,7 @@ body{background:var(--stage);color:var(--ink);font-family:'Noto Sans KR','Apple 
 #gFlows button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .note{font-size:12px;color:#A3A3AF;line-height:1.55}
 @media (max-width:860px){.guide{display:none}.world{padding-block:8px}}
+.bare{background:#F6F6F9}.bare .world{padding:0;gap:0}.bare .guide{display:none}.bare .devwrap{overflow:hidden}.bare .device{padding:0;border-radius:0;background:transparent;box-shadow:none}.bare .phone{border-radius:0}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -685,7 +690,7 @@ function start(id){ HISTORY = []; resetVars(); show(id, null, false); }
 /* ---------- device scaling & guide ---------- */
 let scaleK = 1;
 const wrap = document.getElementById('devwrap'), dev = document.getElementById('device');
-function fit(){ const W = 417, H = 876; const narrow = innerWidth <= 860; const availW = innerWidth - 32 - (narrow ? 0 : 340); const availH = innerHeight - (narrow ? 16 : 32); scaleK = Math.min(1, availW/W, availH/H); dev.style.transform = `scale(${scaleK})`; wrap.style.width = W*scaleK + 'px'; wrap.style.height = H*scaleK + 'px'; }
+function fit(){ const vw = (window.visualViewport ? visualViewport.width : innerWidth), vh = (window.visualViewport ? visualViewport.height : innerHeight); const bare = Math.min(screen.width, screen.height) <= 520 && matchMedia('(pointer:coarse)').matches; document.body.classList.toggle('bare', bare); if (bare) { const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; const c = app ? 0 : 47; const W = 393, H = 852 - c; scaleK = Math.min(vw/W, vh/H); dev.style.transform = `translateY(${-c*scaleK}px) scale(${scaleK})`; wrap.style.width = W*scaleK + 'px'; wrap.style.height = H*scaleK + 'px'; return; } const W = 417, H = 876; const narrow = innerWidth <= 860; const availW = innerWidth - 32 - (narrow ? 0 : 340); const availH = innerHeight - (narrow ? 16 : 32); scaleK = Math.min(1, availW/W, availH/H); dev.style.transform = `scale(${scaleK})`; wrap.style.width = W*scaleK + 'px'; wrap.style.height = H*scaleK + 'px'; }
 addEventListener('resize', fit); addEventListener('orientationchange', fit); addEventListener('load', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit(); requestAnimationFrame(fit); [100, 400, 1200].forEach(t => setTimeout(fit, t));
 const FLOWS = D.flows;
 const gl = document.getElementById('gFlows');
